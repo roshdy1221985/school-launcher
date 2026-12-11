@@ -1901,6 +1901,146 @@
     </div>
   </div>
 
+  <!-- غرف التطوير والورش (قسم مشرف غرف التطوير) -->
+  <div id="devRoomsModal" class="modal-backdrop">
+    <div class="glass-card modal-panel">
+      <div class="modal-head">
+        <h2 class="modal-title">🛠 غرف التطوير والورش</h2>
+        <div class="modal-actions">
+          <button class="btn-gold" onclick="printDatabase('devrooms')">🖨 طباعة الغرف</button>
+          <button class="btn-gold" onclick="printDatabase('devbookings')">🖨 طباعة الحجوزات</button>
+          <button class="btn-gold" onclick="printDatabase('devsessions')">🖨 طباعة الورش</button>
+          <button class="modal-close" onclick="goBackModal()" title="رجوع"><svg viewBox="0 0 24 24" width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"><polyline points="9 5 16 12 9 19"/></svg></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="surface-box">
+          <div class="gold-text" style="font-size:13px; margin-bottom:6px;">غرف التطوير</div>
+          <form class="form-row" onsubmit="addDevRoom(event)">
+            <input id="drName" class="field-input" placeholder="اسم الغرفة (مثلاً: غرفة التطوير ١)" required />
+            <input id="drCap" class="field-input" type="number" min="1" step="1" placeholder="السعة" required />
+            <input id="drEquip" class="field-input" placeholder="التجهيزات (بروجكتر، سبورة ذكية…)" />
+            <input id="drSup" class="field-input" placeholder="المسؤول عن الغرفة" />
+            <button type="submit" class="btn-gold">+ إضافة غرفة</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>الغرفة</th><th>السعة</th><th>التجهيزات</th><th>المسؤول</th><th>الحالة (انقر للتغيير)</th><th>إجراء</th></tr></thead>
+              <tbody id="devRoomsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-box">
+          <div class="gold-text" style="font-size:13px; margin-bottom:6px;">حجوزات الغرف</div>
+          <form class="form-row" onsubmit="addDevBooking(event)">
+            <select id="dbRoom" class="field-input" required></select>
+            <input id="dbGroup" class="field-input" placeholder="الفئة أو المعلمون" required />
+            <input id="dbDate" class="field-input" type="date" required />
+            <input id="dbFrom" class="field-input" type="time" required />
+            <input id="dbTo" class="field-input" type="time" required />
+            <input id="dbTopic" class="field-input" placeholder="الموضوع" />
+            <button type="submit" class="btn-gold">+ إضافة حجز</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>الغرفة</th><th>الفئة / المعلمون</th><th>التاريخ</th><th>من</th><th>إلى</th><th>الموضوع</th><th>إجراء</th></tr></thead>
+              <tbody id="devBookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-box">
+          <div class="gold-text" style="font-size:13px; margin-bottom:6px;">سجل الورش والجلسات</div>
+          <form class="form-row" onsubmit="addDevSession(event)">
+            <input id="dsDate" class="field-input" type="date" required />
+            <input id="dsPresenter" class="field-input" placeholder="المقدّم" required />
+            <select id="dsRoom" class="field-input"></select>
+            <input id="dsTopic" class="field-input" placeholder="عنوان الورشة" required />
+            <input id="dsCount" class="field-input" type="number" min="0" step="1" placeholder="عدد الحضور" />
+            <button type="submit" class="btn-gold">+ إضافة ورشة</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>التاريخ</th><th>المقدّم</th><th>الغرفة</th><th>العنوان</th><th>الحضور</th><th>إجراء</th></tr></thead>
+              <tbody id="devSessionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- المعامل العلمية (قسم مشرف المعامل) -->
+  <div id="labsModal" class="modal-backdrop">
+    <div class="glass-card modal-panel">
+      <div class="modal-head">
+        <h2 class="modal-title">⚗️ المعامل</h2>
+        <div class="modal-actions">
+          <button class="btn-gold" onclick="printDatabase('labs')">🖨 طباعة المعامل</button>
+          <button class="btn-gold" onclick="printDatabase('labbookings')">🖨 طباعة الحجوزات</button>
+          <button class="btn-gold" onclick="printDatabase('labsessions')">🖨 طباعة التجارب</button>
+          <button class="modal-close" onclick="goBackModal()" title="رجوع"><svg viewBox="0 0 24 24" width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"><polyline points="9 5 16 12 9 19"/></svg></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="surface-box">
+          <div class="gold-text" style="font-size:13px; margin-bottom:6px;">المعامل</div>
+          <form class="form-row" onsubmit="addLabRoom(event)">
+            <input id="lbName" class="field-input" placeholder="اسم المعمل (مثلاً: معمل الفيزياء)" required />
+            <input id="lbCap" class="field-input" type="number" min="1" step="1" placeholder="السعة" required />
+            <input id="lbEquip" class="field-input" placeholder="التجهيزات (بروجكتر، سبورة ذكية…)" />
+            <input id="lbSup" class="field-input" placeholder="المسؤول عن المعمل" />
+            <button type="submit" class="btn-gold">+ إضافة معمل</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>المعمل</th><th>السعة</th><th>التجهيزات</th><th>المسؤول</th><th>الحالة (انقر للتغيير)</th><th>إجراء</th></tr></thead>
+              <tbody id="labsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-box">
+          <div class="gold-text" style="font-size:13px; margin-bottom:6px;">حجوزات المعامل</div>
+          <form class="form-row" onsubmit="addLabBooking(event)">
+            <select id="lbRoom" class="field-input" required></select>
+            <input id="lbGroup" class="field-input" placeholder="الفئة أو المعلمون" required />
+            <input id="lbDate" class="field-input" type="date" required />
+            <input id="lbFrom" class="field-input" type="time" required />
+            <input id="lbTo" class="field-input" type="time" required />
+            <input id="lbTopic" class="field-input" placeholder="الموضوع" />
+            <button type="submit" class="btn-gold">+ إضافة حجز</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>المعمل</th><th>الفئة / المعلمون</th><th>التاريخ</th><th>من</th><th>إلى</th><th>الموضوع</th><th>إجراء</th></tr></thead>
+              <tbody id="labBookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-box">
+          <div class="gold-text" style="font-size:13px; margin-bottom:6px;">سجل التجارب والجلسات</div>
+          <form class="form-row" onsubmit="addLabSession(event)">
+            <input id="lsDate" class="field-input" type="date" required />
+            <input id="lsPresenter" class="field-input" placeholder="المقدّم" required />
+            <select id="lsRoom" class="field-input"></select>
+            <input id="lsTopic" class="field-input" placeholder="عنوان التجربة" required />
+            <input id="lsCount" class="field-input" type="number" min="0" step="1" placeholder="عدد الحضور" />
+            <button type="submit" class="btn-gold">+ إضافة تجربة</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>التاريخ</th><th>المقدّم</th><th>المعمل</th><th>العنوان</th><th>الحضور</th><th>إجراء</th></tr></thead>
+              <tbody id="labSessionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 8. إنجازات المدرسة -->
   <div id="achievementsModal" class="modal-backdrop">
     <div class="glass-card modal-panel">
@@ -2081,13 +2221,21 @@
             <span class="set-ic"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
             <span class="set-tx"><b>الصوت والمكتبة الصوتية</b><small>نغمات الجرس ونداءات المطار وتجربة الصوت</small></span>
           </button>
+          <button class="set-tile" onclick="openModal('devRoomsModal')">
+            <span class="set-ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+            <span class="set-tx"><b>غرف التطوير والورش</b><small>الغرف وحجوزاتها وسجل الورش</small></span>
+          </button>
+          <button class="set-tile" onclick="openModal('labsModal')">
+            <span class="set-ic"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/><path d="M7.5 15h9"/></svg></span>
+            <span class="set-tx"><b>المعامل والتجارب</b><small>المعامل وحجوزاتها وسجل التجارب</small></span>
+          </button>
           <button class="set-tile" onclick="requireAdmin(() => openModal('backupModal'))">
             <span class="set-ic"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
             <span class="set-tx"><b>النسخ الاحتياطي وقفل الشاشة</b><small>نسخة كاملة من بيانات المدرسة وتغيير رقم القفل</small></span>
           </button>
           <button class="set-tile" onclick="requireAdmin(() => { openModal('backupModal'); setTimeout(function(){ var o = document.getElementById('offMgr'); if (o && o.scrollIntoView) o.scrollIntoView({ block: 'center' }); }, 80); })">
             <span class="set-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <span class="set-tx"><b>مسؤولو الأقسام</b><small>دخول مشرفي الحافلات والمناوبة وصلاحيات كل دور</small></span>
+            <span class="set-tx"><b>مسؤولو الأقسام</b><small>دخول مشرفي الحافلات والمناوبة وغرف التطوير والمعامل وصلاحيات كل دور</small></span>
           </button>
           <button class="set-tile" onclick="requireAdmin(() => openTrashModal())">
             <span class="set-ic"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span>
@@ -2172,6 +2320,8 @@
             <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px;">
               <button class="btn-gold" onclick="openModal('paModal')">المكتبة الصوتية</button>
               <button class="btn-gold" onclick="openModal('busesModal')">فتح الحافلات</button>
+              <button class="btn-gold" onclick="openModal('devRoomsModal')">فتح غرف التطوير</button>
+              <button class="btn-gold" onclick="openModal('labsModal')">فتح المعامل</button>
               <button class="btn-gold" onclick="openModal('teachersModal')">فتح المدرسين</button>
               <button class="btn-gold" onclick="openModal('seniorModal')">المعلمون الأوائل</button>
             </div>
@@ -2446,6 +2596,16 @@
       ],
       seniorTeachers: [],
       buses: [],
+      devRooms: [],
+      devBookings: [],
+      devSessions: [],
+      labs: [
+        { id: 1, name: 'معمل الفيزياء', cap: 30, equip: 'أجهزة قياس + بروجكتر', sup: '', status: 'متاحة' },
+        { id: 2, name: 'معمل الكيمياء', cap: 30, equip: 'طاولات معمل + خزانة مواد', sup: '', status: 'متاحة' },
+        { id: 3, name: 'معمل الأحياء', cap: 30, equip: 'مجاهر + نماذج تشريحية', sup: '', status: 'متاحة' }
+      ],
+      labBookings: [],
+      labSessions: [],
       achievements: [],
       appointments: [],
       audio: {
@@ -3088,6 +3248,8 @@
       if (id === 'teachersModal') renderTeachersTable();
       if (id === 'seniorModal') renderSeniorModal();
       if (id === 'busesModal') renderBusesTable();
+      if (id === 'devRoomsModal' && window.renderDevRooms) renderDevRooms();
+      if (id === 'labsModal' && window.renderLabs) renderLabs();
       if (id === 'achievementsModal') renderAchievementsTable();
       if (id === 'mediaModal') renderMediaGrid();
       if (id === 'appointmentsModal') renderAppointmentsTable();
@@ -3713,18 +3875,21 @@
 
       document.getElementById('busesTableBody').innerHTML = state.buses.map(b => {
         const cls = b.status === 'حضور' ? 'status-present' : b.status === 'تأخير' ? 'status-late' : 'status-absent';
+        const ph = String(b.phone == null ? '' : b.phone).trim();
+        const phDigits = ph.replace(/\D/g, '');
+        const phCell = ph
+          ? `<div style="display:flex; align-items:center; gap:5px;">
+              <span dir="ltr">${ph}</span>
+              <a href="tel:${ph}" class="btn-ghost" style="padding:2px 6px; font-size:10px; text-decoration:none;" title="اتصال">📞</a>
+              <a href="https://wa.me/968${phDigits}" target="_blank" class="btn-ghost" style="padding:2px 6px; font-size:10px; text-decoration:none;" title="واتساب">💬</a>
+              <button class="btn-ghost" style="padding:2px 6px; font-size:10px;" onclick="copyText('${ph}')" title="نسخ">📋</button>
+            </div>`
+          : '<span class="muted-text" style="font-size:11px;">غير مسجل</span>';
         return `<tr>
           <td class="gold-text">باص ${b.num}</td>
           <td>${b.route}</td>
           <td>${b.driver}</td>
-          <td>
-            <div style="display:flex; align-items:center; gap:5px;">
-              <span dir="ltr">${b.phone}</span>
-              <a href="tel:${b.phone}" class="btn-ghost" style="padding:2px 6px; font-size:10px; text-decoration:none;" title="اتصال">📞</a>
-              <a href="https://wa.me/968${b.phone.replace(/\D/g,'')}" target="_blank" class="btn-ghost" style="padding:2px 6px; font-size:10px; text-decoration:none;" title="واتساب">💬</a>
-              <button class="btn-ghost" style="padding:2px 6px; font-size:10px;" onclick="copyText('${b.phone}')" title="نسخ">📋</button>
-            </div>
-          </td>
+          <td>${phCell}</td>
           <td><button class="status-pill ${cls}" onclick="cycleBusStatus(${b.id})">${b.status}</button></td>
           <td><button class="btn-danger" onclick="state.buses = state.buses.filter(x=>x.id!==${b.id}); saveState(); renderBusesTable(); renderDashboardWidgets();">حذف</button></td>
         </tr>`;
@@ -3929,6 +4094,30 @@
         title = 'مواعيد الدوام المدرسي والحصص';
         headers = ['الفترة', 'البداية', 'النهاية'];
         rows = state.schedule.map(s => [s.name, s.start, s.end]);
+      } else if (type === 'devrooms') {
+        title = 'كشف غرف التطوير';
+        headers = ['الغرفة', 'السعة', 'التجهيزات', 'المسؤول', 'الحالة'];
+        rows = (state.devRooms || []).map(r => [r.name, r.cap, r.equip, r.sup, r.status]);
+      } else if (type === 'devbookings') {
+        title = 'حجوزات غرف التطوير';
+        headers = ['الغرفة', 'الفئة / المعلمون', 'التاريخ', 'من', 'إلى', 'الموضوع'];
+        rows = (state.devBookings || []).map(b => [b.room, b.group, b.date, b.from, b.to, b.topic]);
+      } else if (type === 'devsessions') {
+        title = 'سجل ورش غرف التطوير';
+        headers = ['التاريخ', 'المقدّم', 'الغرفة', 'العنوان', 'الحضور'];
+        rows = (state.devSessions || []).map(x => [x.date, x.presenter, x.room, x.topic, x.count]);
+      } else if (type === 'labs') {
+        title = 'كشف المعامل العلمية';
+        headers = ['المعمل', 'السعة', 'التجهيزات', 'المسؤول', 'الحالة'];
+        rows = (state.labs || []).map(r => [r.name, r.cap, r.equip, r.sup, r.status]);
+      } else if (type === 'labbookings') {
+        title = 'حجوزات المعامل';
+        headers = ['المعمل', 'الفئة / المعلمون', 'التاريخ', 'من', 'إلى', 'الموضوع'];
+        rows = (state.labBookings || []).map(b => [b.room, b.group, b.date, b.from, b.to, b.topic]);
+      } else if (type === 'labsessions') {
+        title = 'سجل التجارب العملية';
+        headers = ['التاريخ', 'المقدّم', 'المعمل', 'العنوان', 'الحضور'];
+        rows = (state.labSessions || []).map(x => [x.date, x.presenter, x.room, x.topic, x.count]);
       }
 
       area.innerHTML = `
@@ -6992,14 +7181,210 @@ var qrcode = function() {
     add('remoteModal'); add('backupModal');
   })();
   </script>
+  <script id="devRoomsSection">
+  /* غرف التطوير والورش: الغرف وحجوزاتها وسجل الورش.
+     قسم مستقل، يُقفل بصلاحية مشرف غرف التطوير عبر نفس بوابة مسؤولي الأقسام. */
+  (function(){
+    var ROOM_STATUS = ['متاحة', 'مشغولة', 'صيانة'];
+    function arr(k){ if (!Array.isArray(state[k])) state[k] = []; return state[k]; }
+    function esc2(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function todayStr(){ var d = new Date(), p = function(n){ return String(n).padStart(2,'0'); }; return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()); }
+
+    window.renderDevRooms = function(){
+      var rooms = arr('devRooms'), books = arr('devBookings'), sess = arr('devSessions');
+      var rb = document.getElementById('devRoomsBody');
+      if (rb) {
+        rb.innerHTML = rooms.length ? rooms.map(function(r){
+          var cls = r.status === 'متاحة' ? 'status-present' : (r.status === 'مشغولة' ? 'status-late' : 'status-absent');
+          return '<tr><td class="gold-text">' + esc2(r.name) + '</td><td>' + esc2(r.cap) + '</td><td>' + esc2(r.equip || '—') + '</td><td>' + esc2(r.sup || '—') + '</td>'
+            + '<td><button class="status-pill ' + cls + '" onclick="cycleDevRoomStatus(' + r.id + ')">' + esc2(r.status) + '</button></td>'
+            + '<td><button class="btn-danger" onclick="delDevRow(\'devRooms\',' + r.id + ')">حذف</button></td></tr>';
+        }).join('') : '<tr><td colspan="6" class="muted-text" style="text-align:center;padding:10px;">لا توجد غرف مسجلة بعد</td></tr>';
+      }
+      var bb = document.getElementById('devBookingsBody');
+      if (bb) {
+        bb.innerHTML = books.length ? books.map(function(b){
+          return '<tr><td>' + esc2(b.room) + '</td><td>' + esc2(b.group) + '</td><td dir="ltr">' + esc2(b.date) + '</td><td dir="ltr">' + esc2(b.from) + '</td><td dir="ltr">' + esc2(b.to) + '</td><td>' + esc2(b.topic || '—') + '</td>'
+            + '<td><button class="btn-danger" onclick="delDevRow(\'devBookings\',' + b.id + ')">حذف</button></td></tr>';
+        }).join('') : '<tr><td colspan="7" class="muted-text" style="text-align:center;padding:10px;">لا توجد حجوزات مسجلة</td></tr>';
+      }
+      var sb = document.getElementById('devSessionsBody');
+      if (sb) {
+        sb.innerHTML = sess.length ? sess.map(function(x){
+          return '<tr><td dir="ltr">' + esc2(x.date) + '</td><td>' + esc2(x.presenter) + '</td><td>' + esc2(x.room || '—') + '</td><td>' + esc2(x.topic) + '</td><td>' + esc2(x.count || 0) + '</td>'
+            + '<td><button class="btn-danger" onclick="delDevRow(\'devSessions\',' + x.id + ')">حذف</button></td></tr>';
+        }).join('') : '<tr><td colspan="6" class="muted-text" style="text-align:center;padding:10px;">لا توجد ورش مسجلة</td></tr>';
+      }
+      var opts = '<option value="">— اختر الغرفة —</option>' + rooms.map(function(r){ return '<option value="' + esc2(r.name) + '">' + esc2(r.name) + '</option>'; }).join('');
+      ['dbRoom','dsRoom'].forEach(function(id){
+        var el = document.getElementById(id); if (!el) return;
+        var v = el.value; el.innerHTML = opts; if (v) el.value = v;
+      });
+      var d1 = document.getElementById('dbDate'); if (d1 && !d1.value) d1.value = todayStr();
+      var d2 = document.getElementById('dsDate'); if (d2 && !d2.value) d2.value = todayStr();
+    };
+
+    window.addDevRoom = function(e){
+      e.preventDefault();
+      var name = (document.getElementById('drName').value || '').trim();
+      if (!name) return;
+      arr('devRooms').push({
+        id: Date.now(),
+        name: name,
+        cap: parseInt(document.getElementById('drCap').value, 10) || 0,
+        equip: (document.getElementById('drEquip').value || '').trim(),
+        sup: (document.getElementById('drSup').value || '').trim(),
+        status: 'متاحة'
+      });
+      saveState(); e.target.reset(); renderDevRooms(); showToast('تمت إضافة الغرفة');
+    };
+    window.cycleDevRoomStatus = function(id){
+      var r = arr('devRooms').filter(function(x){ return x.id === id; })[0]; if (!r) return;
+      r.status = ROOM_STATUS[(ROOM_STATUS.indexOf(r.status) + 1) % ROOM_STATUS.length];
+      saveState(); renderDevRooms();
+    };
+    window.addDevBooking = function(e){
+      e.preventDefault();
+      var room = document.getElementById('dbRoom').value;
+      var grp = (document.getElementById('dbGroup').value || '').trim();
+      if (!room || !grp) { showToast('اختر الغرفة واكتب الفئة'); return; }
+      arr('devBookings').push({
+        id: Date.now(), room: room, group: grp,
+        date: document.getElementById('dbDate').value,
+        from: document.getElementById('dbFrom').value,
+        to: document.getElementById('dbTo').value,
+        topic: (document.getElementById('dbTopic').value || '').trim()
+      });
+      saveState(); e.target.reset(); renderDevRooms(); showToast('تم تسجيل الحجز');
+    };
+    window.addDevSession = function(e){
+      e.preventDefault();
+      var pr = (document.getElementById('dsPresenter').value || '').trim();
+      var tp = (document.getElementById('dsTopic').value || '').trim();
+      if (!pr || !tp) { showToast('اكتب المقدّم وعنوان الورشة'); return; }
+      arr('devSessions').push({
+        id: Date.now(), date: document.getElementById('dsDate').value, presenter: pr,
+        room: document.getElementById('dsRoom').value, topic: tp,
+        count: parseInt(document.getElementById('dsCount').value, 10) || 0
+      });
+      saveState(); e.target.reset(); renderDevRooms(); showToast('تمت إضافة الورشة');
+    };
+    window.delDevRow = function(key, id){
+      state[key] = (state[key] || []).filter(function(x){ return x.id !== id; });
+      saveState(); renderDevRooms();
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ try { renderDevRooms(); } catch (e) {} });
+    else { try { renderDevRooms(); } catch (e) {} }
+  })();
+  </script>
+
+  <script id="labsSection">
+  /* المعامل العلمية: المعامل وحجوزاتها وسجل التجارب.
+     قسم مستقل، يُقفل بصلاحية مشرف المعامل عبر نفس بوابة مسؤولي الأقسام. */
+  (function(){
+    var ROOM_STATUS = ['متاحة', 'مشغولة', 'صيانة'];
+    function arr(k){ if (!Array.isArray(state[k])) state[k] = []; return state[k]; }
+    function esc2(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function todayStr(){ var d = new Date(), p = function(n){ return String(n).padStart(2,'0'); }; return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()); }
+
+    window.renderLabs = function(){
+      var rooms = arr('labs'), books = arr('labBookings'), sess = arr('labSessions');
+      var rb = document.getElementById('labsBody');
+      if (rb) {
+        rb.innerHTML = rooms.length ? rooms.map(function(r){
+          var cls = r.status === 'متاحة' ? 'status-present' : (r.status === 'مشغولة' ? 'status-late' : 'status-absent');
+          return '<tr><td class="gold-text">' + esc2(r.name) + '</td><td>' + esc2(r.cap) + '</td><td>' + esc2(r.equip || '—') + '</td><td>' + esc2(r.sup || '—') + '</td>'
+            + '<td><button class="status-pill ' + cls + '" onclick="cycleLabStatus(' + r.id + ')">' + esc2(r.status) + '</button></td>'
+            + '<td><button class="btn-danger" onclick="delLabRow(\'labs\',' + r.id + ')">حذف</button></td></tr>';
+        }).join('') : '<tr><td colspan="6" class="muted-text" style="text-align:center;padding:10px;">لا توجد غرف مسجلة بعد</td></tr>';
+      }
+      var bb = document.getElementById('labBookingsBody');
+      if (bb) {
+        bb.innerHTML = books.length ? books.map(function(b){
+          return '<tr><td>' + esc2(b.room) + '</td><td>' + esc2(b.group) + '</td><td dir="ltr">' + esc2(b.date) + '</td><td dir="ltr">' + esc2(b.from) + '</td><td dir="ltr">' + esc2(b.to) + '</td><td>' + esc2(b.topic || '—') + '</td>'
+            + '<td><button class="btn-danger" onclick="delLabRow(\'labBookings\',' + b.id + ')">حذف</button></td></tr>';
+        }).join('') : '<tr><td colspan="7" class="muted-text" style="text-align:center;padding:10px;">لا توجد حجوزات مسجلة</td></tr>';
+      }
+      var sb = document.getElementById('labSessionsBody');
+      if (sb) {
+        sb.innerHTML = sess.length ? sess.map(function(x){
+          return '<tr><td dir="ltr">' + esc2(x.date) + '</td><td>' + esc2(x.presenter) + '</td><td>' + esc2(x.room || '—') + '</td><td>' + esc2(x.topic) + '</td><td>' + esc2(x.count || 0) + '</td>'
+            + '<td><button class="btn-danger" onclick="delLabRow(\'labSessions\',' + x.id + ')">حذف</button></td></tr>';
+        }).join('') : '<tr><td colspan="6" class="muted-text" style="text-align:center;padding:10px;">لا توجد ورش مسجلة</td></tr>';
+      }
+      var opts = '<option value="">— اختر المعمل —</option>' + rooms.map(function(r){ return '<option value="' + esc2(r.name) + '">' + esc2(r.name) + '</option>'; }).join('');
+      ['lbRoom','lsRoom'].forEach(function(id){
+        var el = document.getElementById(id); if (!el) return;
+        var v = el.value; el.innerHTML = opts; if (v) el.value = v;
+      });
+      var d1 = document.getElementById('lbDate'); if (d1 && !d1.value) d1.value = todayStr();
+      var d2 = document.getElementById('lsDate'); if (d2 && !d2.value) d2.value = todayStr();
+    };
+
+    window.addLabRoom = function(e){
+      e.preventDefault();
+      var name = (document.getElementById('lbName').value || '').trim();
+      if (!name) return;
+      arr('labs').push({
+        id: Date.now(),
+        name: name,
+        cap: parseInt(document.getElementById('lbCap').value, 10) || 0,
+        equip: (document.getElementById('lbEquip').value || '').trim(),
+        sup: (document.getElementById('lbSup').value || '').trim(),
+        status: 'متاحة'
+      });
+      saveState(); e.target.reset(); renderLabs(); showToast('تمت إضافة المعمل');
+    };
+    window.cycleLabStatus = function(id){
+      var r = arr('labs').filter(function(x){ return x.id === id; })[0]; if (!r) return;
+      r.status = ROOM_STATUS[(ROOM_STATUS.indexOf(r.status) + 1) % ROOM_STATUS.length];
+      saveState(); renderLabs();
+    };
+    window.addLabBooking = function(e){
+      e.preventDefault();
+      var room = document.getElementById('lbRoom').value;
+      var grp = (document.getElementById('lbGroup').value || '').trim();
+      if (!room || !grp) { showToast('اختر المعمل واكتب الفئة'); return; }
+      arr('labBookings').push({
+        id: Date.now(), room: room, group: grp,
+        date: document.getElementById('lbDate').value,
+        from: document.getElementById('lbFrom').value,
+        to: document.getElementById('lbTo').value,
+        topic: (document.getElementById('lbTopic').value || '').trim()
+      });
+      saveState(); e.target.reset(); renderLabs(); showToast('تم تسجيل الحجز');
+    };
+    window.addLabSession = function(e){
+      e.preventDefault();
+      var pr = (document.getElementById('lsPresenter').value || '').trim();
+      var tp = (document.getElementById('lsTopic').value || '').trim();
+      if (!pr || !tp) { showToast('اكتب المقدّم وعنوان التجربة'); return; }
+      arr('labSessions').push({
+        id: Date.now(), date: document.getElementById('lsDate').value, presenter: pr,
+        room: document.getElementById('lsRoom').value, topic: tp,
+        count: parseInt(document.getElementById('lsCount').value, 10) || 0
+      });
+      saveState(); e.target.reset(); renderLabs(); showToast('تمت إضافة التجربة');
+    };
+    window.delLabRow = function(key, id){
+      state[key] = (state[key] || []).filter(function(x){ return x.id !== id; });
+      saveState(); renderLabs();
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ try { renderLabs(); } catch (e) {} });
+    else { try { renderLabs(); } catch (e) {} }
+  })();
+  </script>
+
   <script id="officialsLogin">
   /* مسؤولو الأقسام: دخول بالاسم والرقم السري، صلاحية لكل دور (مشرف الحافلات / مشرف المناوبة).
      القفل معطّل افتراضياً. هذه حماية سهلة داخل ملف محلي وليست حماية أمنية حقيقية. */
   (function(){
     if (/^#remote=/.test(location.hash)) return;
     var KEY = 'ext_officials_v1';
-    var ROLES = { bus: { label: 'مشرف الحافلات', modals: ['busesModal'] }, duty: { label: 'مشرف المناوبة', modals: ['dutyModal'] } };
-    var LOCKABLE = { busesModal: 'الحافلات', dutyModal: 'المناوبة' };
+    var ROLES = { bus: { label: 'مشرف الحافلات', modals: ['busesModal'] }, duty: { label: 'مشرف المناوبة', modals: ['dutyModal'] }, dev: { label: 'مشرف غرف التطوير', modals: ['devRoomsModal'] }, lab: { label: 'مشرف المعامل', modals: ['labsModal'] } };
+    var LOCKABLE = { busesModal: 'الحافلات', dutyModal: 'المناوبة', devRoomsModal: 'غرف التطوير', labsModal: 'المعامل' };
     var cfg;
     try { cfg = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ cfg = null; }
     if (!cfg) cfg = { lock: false, users: [], log: [] };
@@ -7022,14 +7407,14 @@ var qrcode = function() {
 
     /* ---- سجل التعديلات ---- */
     var snap = {};
-    function snapNow(){ return { buses: JSON.stringify(state.buses), dutyList: JSON.stringify(state.dutyList) }; }
+    function snapNow(){ return { buses: JSON.stringify(state.buses), dutyList: JSON.stringify(state.dutyList), devRooms: JSON.stringify(state.devRooms || []), devBookings: JSON.stringify(state.devBookings || []), devSessions: JSON.stringify(state.devSessions || []), labs: JSON.stringify(state.labs || []), labBookings: JSON.stringify(state.labBookings || []), labSessions: JSON.stringify(state.labSessions || []) }; }
     snap = snapNow();
     var origSave = window.saveState;
     window.saveState = function(){
       var r = origSave.apply(this, arguments);
       try {
         var n = snapNow();
-        [['buses','الحافلات'],['dutyList','المناوبة']].forEach(function(p){
+        [['buses','الحافلات'],['dutyList','المناوبة'],['devRooms','غرف التطوير'],['devBookings','حجوزات الغرف'],['devSessions','سجل الورش'],['labs','المعامل'],['labBookings','حجوزات المعامل'],['labSessions','سجل التجارب']].forEach(function(p){
           if (n[p[0]] !== snap[p[0]]) { cfg.log.unshift({ t: new Date().toISOString(), u: who(), s: p[1] }); }
         });
         snap = n; cfg.log = cfg.log.slice(0, 100); persist(); touch();
@@ -7099,12 +7484,12 @@ var qrcode = function() {
       var box = document.getElementById('offMgr'); if (!box) return;
       var rows = cfg.users.map(function(u, i){ return '<tr><td>' + esc(u.name) + '</td><td dir="ltr">' + esc(u.username) + '</td><td>' + ROLES[u.role].label + '</td><td><button class="btn-danger" onclick="officialDelete(' + i + ')">حذف</button></td></tr>'; }).join('') || '<tr><td colspan="4" class="muted-text">لا يوجد مسؤولون بعد</td></tr>';
       var logs = cfg.log.slice(0, 10).map(function(l){ return '<div style="font-size:11px;">• ' + esc(fmt(l.t)) + ' | ' + esc(l.u) + ' | ' + esc(l.s) + '</div>'; }).join('') || '<div class="muted-text" style="font-size:11px;">لا توجد تعديلات مسجلة</div>';
-      box.innerHTML = '<div class="gold-text" style="font-size:13px;">👥 مسؤولو الأقسام (حافلات / مناوبة)</div>' +
+      box.innerHTML = '<div class="gold-text" style="font-size:13px;">👥 مسؤولو الأقسام (حافلات / مناوبة / غرف التطوير / المعامل)</div>' +
         '<label style="display:flex;gap:6px;align-items:center;font-size:12px;"><input type="checkbox" ' + (cfg.lock ? 'checked' : '') + ' onchange="officialLock(this.checked)" /> تفعيل القفل: الحافلات والمناوبة تُعرض للجميع وتُعدَّل فقط بعد دخول المسؤول (المدير بالرقم السري يعدّل دائماً)</label>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;"><input id="offNName" class="field-input" style="flex:1;min-width:110px;" placeholder="الاسم" />' +
         '<input id="offNUser" class="field-input" style="flex:1;min-width:100px;" placeholder="اسم المستخدم (إنجليزي)" dir="ltr" />' +
         '<input id="offNPin" class="field-input" style="width:110px;" placeholder="رقم سري" inputmode="numeric" />' +
-        '<select id="offNRole" class="field-input" style="width:auto;"><option value="bus">مشرف الحافلات</option><option value="duty">مشرف المناوبة</option></select>' +
+        '<select id="offNRole" class="field-input" style="width:auto;"><option value="bus">مشرف الحافلات</option><option value="duty">مشرف المناوبة</option><option value="dev">مشرف غرف التطوير</option><option value="lab">مشرف المعامل</option></select>' +
         '<button class="btn-gold" onclick="officialAdd()">+ إضافة</button></div>' +
         '<table class="data-table"><thead><tr><th>الاسم</th><th>المستخدم</th><th>الدور</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
         '<div class="gold-text" style="font-size:12px;">آخر التعديلات:</div>' + logs;
